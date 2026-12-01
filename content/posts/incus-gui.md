@@ -118,7 +118,6 @@ devices:
     type: disk
   eth0:
     name: eth0
-    host_name: debian
     network: incusbr-1000
     type: nic
   gpu:

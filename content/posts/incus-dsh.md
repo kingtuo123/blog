@@ -152,7 +152,6 @@ devices:
     type: disk
   eth0:
     name: eth0
-    host_name: dsh
     network: incusbr-1000
     type: nic
   gpu:

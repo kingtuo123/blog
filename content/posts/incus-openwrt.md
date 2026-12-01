@@ -21,7 +21,6 @@ config:
 devices:
   eth0:
     name: eth0
-    host_name: openwrt
     network: incusbr-1000
     type: nic
   root:
@@ -192,7 +191,6 @@ devices:
     size: 10GiB
   eth0:
     name: eth0
-    host_name: openwrtvm
     network: incusbr-1000
     type: nic
 ```

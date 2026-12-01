@@ -535,3 +535,90 @@ L    读取下一行（保留换行符）
 n    读取一个数值
 num  以字符串读取 num 个字符
 ```
+
+
+### 简单 I/O 模型
+
+```lua
+io.input(filename)     -- 以只读模式打开文件，并设为当前输入流
+io.output(filename)    -- 同理，设为当前输出流
+a = io.read("a")       -- 读取整个文件
+io.write(a, b, c)      -- 推荐：少资源、避免拼接
+io.write(a .. b .. c)  -- 不推荐
+```
+
+`io.read` 参数：
+
+```text
+a    读取整个文件
+l    读取下一行（丢弃换行符）
+L    读取下一行（保留换行符）
+n    读取一个数值
+num  以字符串读取 num 个字符
+```
+
+> `print` 会自动调用 `tostring`，`io.write` 不调用 `tostring` 且只接受 `string` 和 `number` 参数。
+
+`io.line()`
+
+```lua
+local count = 0
+for line in io.lines() do
+  count = count + 1
+  io.write(string.format("%6d  ", count), line, "\n")
+end
+```
+
+### 完整I/O模型
+
+#### 流的方法
+
+```lua
+local f = assert(io.open(filename, "r"))
+local t = f:read("a")
+f:close()
+```
+
+典型检查方式是 assert，失败时错误信息作为第二参数传入并被展示：
+
+```lua
+local f = assert(io.open(filename, mode))
+```
+
+#### 预定义句柄与模型混用
+
+预定义三个 C 流句柄：io.stdin、io.stdout、io.stderr。
+
+```lua
+io.stderr:write(message)   -- 直接写标准错误流
+```
+
+```lua
+local temp = io.input()      -- 保存当前输入流
+io.input("newinput")         -- 打开一个新的当前输入流
+-- 对新的输入流进行某些操作
+io.input():close()           -- 关闭当前流
+io.input(temp)               -- 恢复此前的当前输入流
+```
+
+#### 等同
+
+```lua
+io.read(args)   -- 即 io.input():read(args)  的简写
+io.write(args)  -- 即 io.output():write(args) 的简写
+```
+
+
+
+## 第八章
+
+略...
+
+
+
+
+
+
+## 闭包
+
+

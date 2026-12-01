@@ -152,7 +152,6 @@ devices:
         boot.priority: "10"
     eth0:
         name: eth0
-        host_name: veth-win10
         ipv4.address: 192.168.20.10
         network: incusbr-1000
         type: nic
