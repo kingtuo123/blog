@@ -366,6 +366,7 @@ $ incus exec dsh -- dsh-web url
 $ incus exec dsh -- pacman -Syu --noconfirm
 $ incus exec dsh -- npm install -g @deepseek-ai/dsh
 $ incus exec dsh -- pnpm self-update
+$ incus exec dsh -- pnpm update
 ```
 
 
@@ -402,9 +403,8 @@ $ incus exec dsh -- machinectl shell arch@.host /bin/bash -l -c 'curl www.google
 ## 常用插件
 
 ```
-billion-context
+dsh-archive-manager
+dsh-rewind-plugin
 dsh-cost-meter
 dsh-everforest
-dsh-archive-manager
-dsh-net-proxy
 ```
