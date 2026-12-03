@@ -138,19 +138,75 @@ $ incus exec openwrt -- ash
 
 ### 设置
 
-#### 订阅链接
+{{< notice class="yellow" >}}
+记得每一步之后要点击页面最下方的 `[ Commit Settings ]`。
+{{< /notice >}}
 
-1. 在首页 `Overviews` -> 点击 `Config File` 选项卡的 `+` 号 -> 选择 `Subscripti Link`。
-2. `Config Subscribe` -> 勾选 `Auto Update` -> `Commit Settings`。
+#### 接口设置
 
-#### 运行模式
+`Plugin Settings` → `Traffic Control` → **`WAN Interface Name`** → *`eth0`*
 
-在首页 `Overviews` -> 在 `Running Mode` 选项卡 -> 选择 `Mix`。
+`Plugin Settings` → `Traffic Control` → **`LAN Interface Name`** → *`eth0`*
+
+
+#### 模式设置
+
+`Plugin Settings` → `Operation Mode` → **`Select Mode`** → *`fake-ip`*
+
+`Plugin Settings` → `Operation Mode` → **`Proxy Mode`** → *`Rule Proxy Mode`*
+
+#### GEO Update
+
+`Plugin Settings` → `GEO Update` → *`全部勾选`*
+
+#### DNS 设置
+
+`Plugin Settings` → **`Redirect Local DNS Setting`** → *`Dnsmasq Redirect`*
+
+-----
+
+`Overwrite Settings` → `DNS Settings` → **`Custom DNS Setting`** ✅
+
+`Overwrite Settings` → `DNS Settings` → **`Respect Rules(respect-rules)`** ✅
+
+`Overwrite Settings` → `DNS Settings` → **`Fake-IP Range (IPv4 Cidr)`** →  *`198.18.0.1/16`*
+
+`Overwrite Settings` → `DNS Settings` → **`Nameserver-Policy`** ✅
+
+```yaml
+"geosite:cn,private": [https://223.5.5.5/dns-query]
+"geosite:geolocation-!cn": [https://1.1.1.1/dns-query, https://8.8.8.8/dns-query]
+```
+
+-----
+
+`Overwrite Settings` → `DNS Settings` → `Add Custom DNS Servers` → {{< text fg="blue" bold=true >}}nameserver{{< /text >}}
+
+```
+✅   nameserver    1.1.1.1/dns-query    HTTPS
+✅   nameserver    8.8.8.8/dns-query    HTTPS
+```
+
+-----
+
+`Overwrite Settings` → `DNS Settings` → `Add Custom DNS Servers` → {{< text fg="blue" bold=true >}}fallback{{< /text >}} → 全部取消勾选
+
+-----
+
+`Overwrite Settings` → `DNS Settings` → `Add Custom DNS Servers` → {{< text fg="blue" bold=true >}}default-nameserver{{< /text >}}
+
+```
+✅   nameserver    223.5.5.5/dns-query    HTTPS
+```
+
+点击这条 DNS 的 → `Edit 按钮` → **`Node Domain Resolve`** ✅
+
+
 
 
 #### 取消 SOCKS5/HTTP(S) 的认证
 
-`Overwrite Settings` -> `General Settings` -> `Set Authentication of SOCKS5/HTTP(S)` -> 取消勾选 -> `Apply Settings`。
+`Overwrite Settings` → `General Settings` → **`Set Authentication of SOCKS5/HTTP(S)`** → 取消勾选或删除
 
 
 ### http 代理
@@ -159,10 +215,9 @@ $ incus exec openwrt -- ash
 
 ```bash-session
 $ proxy='http://192.168.20.120:7890'
-$ http_proxy=$proxy https_proxy=$proxy bash
+$ http_proxy=$proxy https_proxy=$proxy no_proxy='localhost,127.0.0.1' bash
 $ curl www.google.com
 ```
-
 
 
 
