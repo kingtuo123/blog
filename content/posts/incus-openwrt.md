@@ -155,9 +155,11 @@ $ incus exec openwrt -- ash
 
 `Plugin Settings` → `Operation Mode` → **`Proxy Mode`** → *`Rule Proxy Mode`*
 
-#### GEO Update
+#### GEO / Chnroute Update
 
 `Plugin Settings` → `GEO Update` → *`全部勾选`*
+
+`Plugin Settings` → `Chnroute Update` → *`全部勾选`*
 
 #### DNS 设置
 

@@ -621,4 +621,135 @@ io.write(args)  -- 即 io.output():write(args) 的简写
 
 ## 闭包
 
+函数是第一类值：函数和数字、字符串一样，可以：
 
+- 保存到全局变量、局部变量或表字段中；
+- 作为参数传给其他函数；
+- 作为其他函数的返回值。
+
+语法：
+
+```lua
+foo = function (x) ... end
+```
+
+语法糖的形式：
+
+```lua
+function foo (x) ... end
+```
+
+
+以函数为参数的函数称为高阶函数。典型例子是 table.sort 的排序函数：
+
+```lua
+network = {
+  {name = "grauna",  IP = "210.26.30.34"},
+  {name = "arraial", IP = "210.26.30.23"},
+  {name = "lua",     IP = "210.26.23.12"},
+  {name = "derain",  IP = "210.26.23.20"},
+}
+
+table.sort(network, function (a, b)
+  return a.name > b.name
+end)
+```
+
+局部递归函数的坑：
+
+```lua
+local fact = function (n)
+  if n == 0 then return 1
+  else return n * fact(n - 1)   -- 这里的 fact 是全局的！
+  end
+end
+```
+
+原因：执行 `local fact = function ... end` 时，局部变量 `fact` 还没有进入作用域，函数体里的 `fact` 会解析为全局变量。
+
+正确写法一，先定义局部变量再定义函数：
+
+```lua
+local fact
+fact = function (n)
+  if n == 0 then return 1
+  else return n * fact(n - 1)
+  end
+end
+```
+
+
+正确写法二，使用局部函数语法糖：
+
+
+```lua
+local function fact (n)
+  if n == 0 then return 1
+  else return n * fact(n - 1)
+  end
+end
+```
+
+间接递归，如果两个函数互相调用，需要前向声明：
+
+```lua
+local f
+
+local function g ()
+  f()
+end
+
+function f ()
+  g()
+end
+```
+
+
+词法定界
+
+词法定界（lexical scoping）：内层函数可以访问外层函数的所有局部变量。这种可见性由代码的静态嵌套结构决定，而不是由运行时调用栈决定。
+
+例如：
+
+```lua
+function sortbygrade (names, grades)
+  table.sort(names, function (n1, n2)
+    return grades[n1] > grades[n2]
+  end)
+end
+```
+
+匿名比较函数访问了外层函数的参数 grades。grades 既不是全局变量，也不是匿名函数自己的局部变量，而是非局部变量，Lua 中也称为上值（upvalue）。
+
+
+闭包的关键：函数可以“逃逸”
+
+
+```lua
+function newCounter ()
+  local count = 0
+  return function ()
+    count = count + 1
+    return count
+  end
+end
+```
+
+调用：
+
+```lua
+c1 = newCounter()
+print(c1())   --> 1
+print(c1())   --> 2
+
+c2 = newCounter()
+print(c2())   --> 1
+print(c1())   --> 3
+print(c2())   --> 2
+```
+
+> 闭包 = 函数 + 能够使该函数正确访问非局部变量所需的其他机制。
+
+从技术上讲，Lua 中只有闭包而没有“函数”，函数本身只是闭包的一种原型；为方便起见，平时仍称其为函数。
+
+**闭包的典型用途**
