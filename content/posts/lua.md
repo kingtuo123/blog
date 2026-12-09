@@ -719,7 +719,7 @@ function sortbygrade (names, grades)
 end
 ```
 
-匿名比较函数访问了外层函数的参数 grades。grades 既不是全局变量，也不是匿名函数自己的局部变量，而是非局部变量，Lua 中也称为上值（upvalue）。
+匿名比较函数访问了外层函数的参数 grades。grades 既不是全局变量，也不是匿名函数自己的局部变量，而是**非局部变量**，Lua 中也称为上值（upvalue）。
 
 
 闭包的关键：函数可以“逃逸”
@@ -748,8 +748,30 @@ print(c1())   --> 3
 print(c2())   --> 2
 ```
 
-> 闭包 = 函数 + 能够使该函数正确访问非局部变量所需的其他机制。
+> 闭包 = 函数 + 能够使该函数正确访问非局部变量（上值）所需的其他机制。
 
-从技术上讲，Lua 中只有闭包而没有“函数”，函数本身只是闭包的一种原型；为方便起见，平时仍称其为函数。
+从技术上讲，Lua 中只有闭包而没有 “函数”，函数本身只是闭包的一种原型；
+上值集合为空的闭包，在行为和用途上等价于通俗意义上的 "普通函数"，但它仍是闭包。
 
 **闭包的典型用途**
+
+沙盒：
+
+```lua
+do
+  local oldOpen = io.open
+  local access_OK = function (filename, mode)
+    -- 检查 filename 和 mode 是否允许访问
+  end
+
+  io.open = function (filename, mode)
+    if access_OK(filename, mode) then
+      return oldOpen(filename, mode)
+    else
+      return nil, "access denied"
+    end
+  end
+end
+```
+
+`oldOpen` 是一个 upvalue。
