@@ -775,3 +775,40 @@ end
 ```
 
 `oldOpen` 是一个 upvalue。
+
+upvalue 里的 “up” 可以理解为“往上一层找”。函数内部定义的变量是它自己的局部变量；只有被更内层的函数引用时，它才会成为那个内层函数的上值。
+
+> 只有 f 真正引用的外层局部变量，才会成为 f 的上值。
+> 没有被引用的外层变量，不会被捕获。
+
+
+查看函数原型中列出的 upvalue 列表：
+
+```bash-session
+$ luac -l -l yourfile.lua
+```
+
+
+**槽**
+
+在 Lua 里把变量理解成“槽”（slot），核心意思是：变量本身不直接持有值，它只是一个“存放引用的位置/格子”，真正的值放在别处，变量槽里装的是指向那个值的引用（对于表、函数、线程、userdata 等引用类型）。
+
+闭包捕获的是“槽”，不是“值”
+
+```lua
+local fs = {}
+for i = 1, 3 do
+  fs[i] = function() return i end
+end
+print(fs[1](), fs[2](), fs[3]())  -- 1 2 3（Lua 5.1/5.2 常见行为）
+```
+
+```lua
+local fs = {}
+local i = 1
+while i <= 3 do
+  fs[i] = function() return i end
+  i = i + 1
+end
+print(fs[1](), fs[2](), fs[3]())  -- 4 4 4
+```
